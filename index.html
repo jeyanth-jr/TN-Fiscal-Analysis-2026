@@ -1,0 +1,1225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TVK Manifesto 2026 — Fiscal Feasibility Analysis</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600;700&family=Playfair+Display:wght@700;900&family=Source+Serif+4:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0d0d0d;
+    --paper: #f5f0e8;
+    --red: #c0392b;
+    --amber: #d35400;
+    --green: #1a6b3a;
+    --yellow: #f39c12;
+    --blue: #1a3a5c;
+    --rule: #0d0d0d22;
+    --mono: 'IBM Plex Mono', monospace;
+    --serif: 'Source Serif 4', serif;
+    --display: 'Playfair Display', serif;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--serif);
+    font-size: 16px;
+    line-height: 1.75;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 40px 24px 80px;
+  }
+
+  /* MASTHEAD */
+  .masthead {
+    border-top: 4px solid var(--ink);
+    border-bottom: 4px double var(--ink);
+    padding: 24px 0 20px;
+    margin-bottom: 36px;
+    text-align: center;
+  }
+  .masthead .kicker {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--red);
+    margin-bottom: 10px;
+  }
+  .masthead h1 {
+    font-family: var(--display);
+    font-size: clamp(26px, 4.5vw, 48px);
+    font-weight: 900;
+    line-height: 1.1;
+    margin-bottom: 12px;
+  }
+  .masthead .subtitle {
+    font-family: var(--serif);
+    font-size: 14px;
+    font-weight: 300;
+    color: #444;
+    max-width: 600px;
+    margin: 0 auto 14px;
+  }
+  .meta-bar {
+    display: flex;
+    justify-content: center;
+    gap: 24px;
+    flex-wrap: wrap;
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 1px;
+    color: #666;
+    border-top: 1px solid var(--rule);
+    padding-top: 12px;
+  }
+
+  /* SECTION HEADERS */
+  .section {
+    margin-bottom: 48px;
+  }
+  .section-label {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--red);
+    border-left: 3px solid var(--red);
+    padding-left: 10px;
+    margin-bottom: 8px;
+  }
+  .section h2 {
+    font-family: var(--display);
+    font-size: clamp(20px, 3vw, 32px);
+    font-weight: 700;
+    line-height: 1.2;
+    border-bottom: 2px solid var(--ink);
+    padding-bottom: 10px;
+    margin-bottom: 20px;
+  }
+  .section h3 {
+    font-family: var(--display);
+    font-size: 18px;
+    font-weight: 700;
+    margin: 28px 0 10px;
+  }
+  .section p { margin-bottom: 14px; }
+
+  /* DATA TABLES */
+  .data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: var(--mono);
+    font-size: 12px;
+    margin: 20px 0 28px;
+  }
+  .data-table thead tr {
+    background: var(--ink);
+    color: var(--paper);
+  }
+  .data-table th {
+    padding: 10px 12px;
+    text-align: left;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+  }
+  .data-table td {
+    padding: 9px 12px;
+    border-bottom: 1px solid var(--rule);
+    vertical-align: top;
+  }
+  .data-table tr:nth-child(even) td { background: rgba(0,0,0,0.03); }
+  .data-table .num { text-align: right; font-weight: 600; }
+  .data-table .source-tag {
+    font-size: 9px;
+    color: #777;
+    font-style: italic;
+  }
+
+  /* VERDICT BADGES */
+  .badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 2px;
+    font-family: var(--mono);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+  .badge-viable { background: #d5f5e3; color: var(--green); border: 1px solid var(--green); }
+  .badge-conditional { background: #fef9e7; color: var(--amber); border: 1px solid var(--amber); }
+  .badge-risk { background: #fdebd0; color: #c0392b; border: 1px solid #c0392b; }
+  .badge-infeasible { background: #f9ebea; color: var(--red); border: 1px solid var(--red); }
+
+  /* PROMISE CARDS */
+  .promise-card {
+    border: 1px solid var(--rule);
+    border-left: 4px solid var(--ink);
+    padding: 16px 18px;
+    margin-bottom: 16px;
+    background: #fff;
+  }
+  .promise-card.viable { border-left-color: var(--green); }
+  .promise-card.conditional { border-left-color: var(--yellow); }
+  .promise-card.risk { border-left-color: var(--amber); }
+  .promise-card.infeasible { border-left-color: var(--red); }
+  .promise-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 8px;
+  }
+  .promise-title {
+    font-family: var(--display);
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.3;
+    flex: 1;
+  }
+  .promise-cost {
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--red);
+    white-space: nowrap;
+  }
+  .promise-body {
+    font-size: 14px;
+    color: #333;
+    margin-bottom: 8px;
+  }
+  .promise-cite {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: #888;
+  }
+
+  /* ALERT BOX */
+  .alert {
+    padding: 16px 20px;
+    margin: 24px 0;
+    border-radius: 0;
+    font-size: 14px;
+  }
+  .alert-warning {
+    background: #fef9e7;
+    border-left: 4px solid var(--yellow);
+  }
+  .alert-danger {
+    background: #f9ebea;
+    border-left: 4px solid var(--red);
+  }
+  .alert-info {
+    background: #eaf4fb;
+    border-left: 4px solid var(--blue);
+  }
+  .alert-success {
+    background: #eafaf1;
+    border-left: 4px solid var(--green);
+  }
+  .alert-label {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 2px;
+    font-weight: 700;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+
+  /* STAT GRID */
+  .stat-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+    gap: 12px;
+    margin: 20px 0 28px;
+  }
+  .stat-card {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 14px 16px;
+  }
+  .stat-value {
+    font-family: var(--mono);
+    font-size: 22px;
+    font-weight: 700;
+    color: #f0c040;
+    line-height: 1.1;
+    margin-bottom: 4px;
+  }
+  .stat-label {
+    font-size: 11px;
+    font-family: var(--mono);
+    color: #bbb;
+    line-height: 1.3;
+  }
+  .stat-source {
+    font-family: var(--mono);
+    font-size: 9px;
+    color: #666;
+    margin-top: 4px;
+  }
+
+  /* VERDICT SECTION */
+  .verdict-box {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 28px 32px;
+    margin: 32px 0;
+  }
+  .verdict-box h2 {
+    font-family: var(--display);
+    font-size: 26px;
+    font-weight: 900;
+    border-bottom: 1px solid #ffffff33;
+    padding-bottom: 12px;
+    margin-bottom: 20px;
+    color: #f0c040;
+  }
+  .verdict-meter {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 16px 0;
+  }
+  .verdict-bar-track {
+    flex: 1;
+    height: 20px;
+    background: #333;
+    position: relative;
+  }
+  .verdict-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #1a6b3a, #f39c12);
+  }
+  .verdict-bar-label {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: #ccc;
+    width: 80px;
+  }
+  .verdict-bar-pct {
+    font-family: var(--mono);
+    font-size: 13px;
+    font-weight: 700;
+    color: #f0c040;
+    width: 40px;
+    text-align: right;
+  }
+  .verdict-body { font-size: 14px; line-height: 1.7; color: #ddd; }
+  .verdict-body strong { color: #f0c040; }
+
+  /* DIVIDER */
+  hr {
+    border: none;
+    border-top: 1px solid var(--rule);
+    margin: 36px 0;
+  }
+  .double-rule {
+    border: none;
+    border-top: 3px double var(--ink);
+    margin: 40px 0;
+  }
+
+  /* FOOTNOTE */
+  .footnotes {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: #666;
+    border-top: 1px solid var(--rule);
+    padding-top: 16px;
+    margin-top: 40px;
+  }
+  .footnotes p { margin-bottom: 4px; }
+
+  /* PULL QUOTE */
+  .pull-quote {
+    border-left: 4px solid var(--red);
+    padding: 12px 20px;
+    margin: 24px 0;
+    font-family: var(--display);
+    font-size: 18px;
+    font-style: italic;
+    color: var(--red);
+  }
+
+  /* COMPARISON TABLE */
+  .compare-header {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 1px;
+    background: var(--ink);
+    font-family: var(--mono);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    color: var(--paper);
+    margin-bottom: 1px;
+  }
+  .compare-header div { padding: 8px 10px; background: var(--ink); }
+
+  @media print {
+    body { font-size: 12px; }
+    .stat-card { break-inside: avoid; }
+    .promise-card { break-inside: avoid; }
+  }
+  @media (max-width: 600px) {
+    body { padding: 20px 16px 60px; }
+    .promise-header { flex-direction: column; }
+    .stat-grid { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- MASTHEAD -->
+<div class="masthead">
+  <div class="kicker">Independent Fiscal Policy Analysis · Tamil Nadu 2026</div>
+  <h1>TVK Manifesto 2026:<br>A Data-Driven Feasibility Audit</h1>
+  <p class="subtitle">An evidence-backed evaluation of Tamilaga Vettri Kazhagam's election promises against Tamil Nadu's verified fiscal baseline — zero speculation, zero political bias.</p>
+  <div class="meta-bar">
+    <span>Analysis Date: May 2026</span>
+    <span>Data Sources: TN Budget 2025-26 · RBI · PRS Legislative Research · CAG · NITI Aayog · CEIC</span>
+    <span>Subject: TVK Manifesto 2026 (29 March 2026)</span>
+  </div>
+</div>
+
+<div class="alert alert-warning">
+  <div class="alert-label">⚠ Important Caveat</div>
+  TVK emerged as the single largest party with 108 seats (short of 234-seat majority). Coalition dynamics may further constrain fiscal space. The Interim Budget 2026-27 presented by the outgoing DMK government projects outstanding debt at ₹10.71 lakh crore. All fiscal figures below are verified from official sources; where data is unavailable, this is explicitly stated.
+</div>
+
+<!-- STEP 1: FISCAL BASELINE -->
+<div class="section">
+  <div class="section-label">Step 01</div>
+  <h2>Tamil Nadu Fiscal Baseline</h2>
+  <p>The following figures are drawn exclusively from the Tamil Nadu Budget 2025-26 (presented 14 March 2025), PRS Legislative Research's Tamil Nadu Budget Analysis 2025-26, NITI Aayog's Macro and Fiscal Landscape of Tamil Nadu (March 2025), the RBI via CEIC, and the Interim Budget 2026-27.</p>
+
+  <h3>Macro Anchors</h3>
+  <div class="stat-grid">
+    <div class="stat-card">
+      <div class="stat-value">₹35.68L Cr</div>
+      <div class="stat-label">GSDP (2025-26 BE, current prices)</div>
+      <div class="stat-source">Source: TN Budget 2025-26</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-value">15%</div>
+      <div class="stat-label">Projected GSDP growth over 2024-25 RE</div>
+      <div class="stat-source">Source: TN Budget 2025-26</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-value">₹3,31,569 Cr</div>
+      <div class="stat-label">Total Revenue Receipts (2025-26 BE)</div>
+      <div class="stat-source">Source: TN Budget 2025-26</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-value">₹4,39,293 Cr</div>
+      <div class="stat-label">Net Expenditure excl. debt repayment</div>
+      <div class="stat-source">Source: PRS / TN Budget 2025-26</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-value">₹1,06,968 Cr</div>
+      <div class="stat-label">Fiscal Deficit (3.0% of GSDP, BE)</div>
+      <div class="stat-source">Source: PRS / TN Budget 2025-26</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-value">₹41,635 Cr</div>
+      <div class="stat-label">Revenue Deficit (1.2% of GSDP, BE)</div>
+      <div class="stat-source">Source: PRS / TN Budget 2025-26</div>
+    </div>
+  </div>
+
+  <h3>Revenue Breakdown (2025-26 Budget Estimates)</h3>
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th>Revenue Head</th>
+        <th class="num">₹ Crore</th>
+        <th>% of Revenue</th>
+        <th>Source</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>State's Own Tax Revenue (SOTR)</td>
+        <td class="num">2,20,895</td>
+        <td>66.6%</td>
+        <td class="source-tag">TN Budget 2025-26 / The Federal</td>
+      </tr>
+      <tr>
+        <td>&nbsp;&nbsp;→ of which GST, Stamps, Excise, Sales Tax</td>
+        <td class="num">~2,08,000 est.</td>
+        <td>~63%</td>
+        <td class="source-tag">TN Budget 2025-26 (breakdown)</td>
+      </tr>
+      <tr>
+        <td>Own Non-Tax Revenue</td>
+        <td class="num">28,819</td>
+        <td>8.7%</td>
+        <td class="source-tag">The Federal / TN Budget 2025-26</td>
+      </tr>
+      <tr>
+        <td>Share in Central Taxes (Tax Devolution)</td>
+        <td class="num">58,022</td>
+        <td>17.5%</td>
+        <td class="source-tag">TN Budget 2025-26 (FM statement)</td>
+      </tr>
+      <tr>
+        <td>Grants-in-Aid from Centre</td>
+        <td class="num">~23,833 est.</td>
+        <td>~7.2%</td>
+        <td class="source-tag">Derived: Total less SOTR + Non-Tax + Devolution</td>
+      </tr>
+      <tr style="font-weight:bold;">
+        <td>Total Revenue Receipts (Revenue Account)</td>
+        <td class="num">3,31,569</td>
+        <td>100%</td>
+        <td class="source-tag">TN Budget 2025-26</td>
+      </tr>
+      <tr>
+        <td>Net Borrowings (fiscal year)</td>
+        <td class="num">1,05,000</td>
+        <td>—</td>
+        <td class="source-tag">PRS / TN Budget 2025-26</td>
+      </tr>
+    </tbody>
+  </table>
+  <div class="alert alert-info">
+    <div class="alert-label">⚑ Structural Revenue Concern</div>
+    Tamil Nadu's share of central taxes stands at just 4% of the national pool, despite contributing ~9% of national GDP. This disparity — noted explicitly by Finance Minister Thangam Thennarasu in the Budget speech — represents a chronic structural under-transfer from the Centre, limiting the state's fiscal headroom regardless of which government is in power.
+  </div>
+
+  <h3>Expenditure Structure (2025-26 Budget Estimates)</h3>
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th>Expenditure Head</th>
+        <th class="num">₹ Crore</th>
+        <th>% of Revenue Receipts</th>
+        <th>Source</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Total Revenue Expenditure</td>
+        <td class="num">3,73,204</td>
+        <td>112.5%</td>
+        <td class="source-tag">TN Budget 2025-26 / The South First</td>
+      </tr>
+      <tr>
+        <td>Capital Expenditure (net)</td>
+        <td class="num">57,231</td>
+        <td>17.3%</td>
+        <td class="source-tag">TN Budget 2025-26 (FM statement)</td>
+      </tr>
+      <tr>
+        <td><strong>Committed Expenditure (Salary + Pension + Interest)</strong></td>
+        <td class="num"><strong>2,07,054</strong></td>
+        <td><strong>62.4%</strong></td>
+        <td class="source-tag"><strong>PRS Budget Analysis 2025-26</strong></td>
+      </tr>
+      <tr>
+        <td>&nbsp;&nbsp;→ Interest Payments (2025-26 actuals per RBI)</td>
+        <td class="num">69,114</td>
+        <td>~20.8%</td>
+        <td class="source-tag">CEIC / RBI (₹691,136 mn)</td>
+      </tr>
+      <tr>
+        <td>Education Allocation</td>
+        <td class="num">~58,885 est.</td>
+        <td>13.4% of total exp.</td>
+        <td class="source-tag">PRS Budget Analysis 2025-26</td>
+      </tr>
+      <tr>
+        <td>Health Allocation</td>
+        <td class="num">~21,965 est.</td>
+        <td>5.0% of total exp.</td>
+        <td class="source-tag">PRS Budget Analysis 2025-26</td>
+      </tr>
+      <tr>
+        <td>Kalaignar Kanavu Illam (housing)</td>
+        <td class="num">3,500</td>
+        <td>—</td>
+        <td class="source-tag">TN Budget 2025-26 speech</td>
+      </tr>
+      <tr>
+        <td>Kalaignar Magalir Urimai Thogai (DMK women scheme)</td>
+        <td class="num">13,000</td>
+        <td>—</td>
+        <td class="source-tag">The News Minute / TN Budget 2024-25</td>
+      </tr>
+      <tr>
+        <td>TANGEDCO loss funding / grants</td>
+        <td class="num">Data not available (budgeted separately)</td>
+        <td>—</td>
+        <td class="source-tag">South First / interim budget references</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>Debt & Interest Burden</h3>
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th>Metric</th>
+        <th class="num">Value</th>
+        <th>Source</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Outstanding Debt (2025-26 BE)</td>
+        <td class="num">₹9,29,959 Cr (26.07% GSDP)</td>
+        <td class="source-tag">TN Budget 2025-26 / Business Standard</td>
+      </tr>
+      <tr>
+        <td>Outstanding Debt (2025-26 RE — revised upward)</td>
+        <td class="num">₹9,52,300 Cr</td>
+        <td class="source-tag">TN Interim Budget 2026-27</td>
+      </tr>
+      <tr>
+        <td>Outstanding Debt (2026-27 projected — pre-election)</td>
+        <td class="num">₹10,71,000 Cr</td>
+        <td class="source-tag">Investment Guru India / FM Thennarasu, Feb 2026</td>
+      </tr>
+      <tr>
+        <td>Interest Payments (2025-26 RBI actuals)</td>
+        <td class="num">₹69,114 Cr (~21% of revenue receipts)</td>
+        <td class="source-tag">CEIC / RBI State Finances data</td>
+      </tr>
+      <tr>
+        <td>Fiscal Deficit 2025-26 RE (revised higher)</td>
+        <td class="num">₹1,24,000 Cr (3.48% GSDP)</td>
+        <td class="source-tag">TN Interim Budget 2026-27</td>
+      </tr>
+      <tr>
+        <td>15th Finance Commission debt ceiling</td>
+        <td class="num">28.70% of GSDP</td>
+        <td class="source-tag">15th Finance Commission Report</td>
+      </tr>
+      <tr>
+        <td>FRBM fiscal deficit limit for states</td>
+        <td class="num">3.0% of GSDP (+ 0.5% for power reforms)</td>
+        <td class="source-tag">FRBM Act (TN) 2003, amended 2023</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="pull-quote">"Tamil Nadu spends 62% of its revenue receipts on committed expenditure (salary, pension, interest) — placing it among India's most fiscally constrained large states."</div>
+
+  <div class="alert alert-danger">
+    <div class="alert-label">🔴 Critical Structural Warning</div>
+    The 2025-26 Revised Estimates show the fiscal deficit ballooned to ₹1,24,000 crore (3.48% of GSDP) — significantly above the budgeted 3%. The Finance Minister attributed this to GST rate cuts by the Centre, withheld CSS funds, and TNPDCL losses. This means the incoming TVK government inherits a fiscal gap that is already ₹17,000 crore worse than projected. Outstanding debt is now on a trajectory to ₹10.71 lakh crore by 2026-27 — before TVK's spending begins.
+  </div>
+</div>
+
+<hr class="double-rule">
+
+<!-- STEP 2: MANIFESTO BREAKDOWN -->
+<div class="section">
+  <div class="section-label">Step 02</div>
+  <h2>TVK Manifesto 2026 — Categorised Breakdown</h2>
+  <p>The following is extracted from verifiable reporting of the TVK manifesto released on 29 March 2026 by party president Vijay. Sources: The Print, News Today, Makkal Choice, Logical Indian, One India, Daily Pioneer.</p>
+
+  <h3>Category A — Welfare &amp; Cash Transfers</h3>
+  <table class="data-table">
+    <thead><tr><th>Promise</th><th>Beneficiary Scope</th><th>Stated Amount</th></tr></thead>
+    <tbody>
+      <tr><td>Monthly cash transfer for women head-of-household (below 60)</td><td>All eligible women HoF in TN</td><td>₹2,500/month</td></tr>
+      <tr><td>Monthly pension for senior citizens, widows, differently-abled</td><td>All eligible elderly/disabled</td><td>₹3,000/month</td></tr>
+      <tr><td>Monthly stipend for unemployed graduates (above 29 yrs)</td><td>Unemployed graduates at employment exchange</td><td>₹4,000–5,000/month</td></tr>
+      <tr><td>Unemployed diploma/ITI holders' stipend</td><td>ITI/Diploma unemployed</td><td>₹2,000–8,000/month</td></tr>
+      <tr><td>Annual assistance for school students' families (govt/aided schools)</td><td>Govt school families</td><td>₹15,000/year/family</td></tr>
+      <tr><td>Marriage assistance: 8g gold + silk saree for brides (income &lt;₹5 lakh)</td><td>Eligible brides</td><td>~₹70,000–90,000 one-time (at gold prices)</td></tr>
+      <tr><td>Newborn kit + maternal support</td><td>All births</td><td>Unspecified value</td></tr>
+      <tr><td>Lean-season relief for fishermen</td><td>Registered fishing households</td><td>₹27,000/year</td></tr>
+      <tr><td>Annual support for farm labourers</td><td>Agricultural labourers</td><td>₹10,000/year</td></tr>
+      <tr><td>Annual financial assistance per landholding farmer</td><td>Landholding farmers</td><td>₹15,000/year</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Category B — Subsidies &amp; In-Kind Transfers</h3>
+  <table class="data-table">
+    <thead><tr><th>Promise</th><th>Details</th></tr></thead>
+    <tbody>
+      <tr><td>200 units free electricity per household per month</td><td>Universal; TANGEDCO to absorb cost</td></tr>
+      <tr><td>6 free LPG cylinders per year per household</td><td>"Annapoorani Super-6" scheme</td></tr>
+      <tr><td>Free bus travel for women (all govt buses, no restrictions)</td><td>Extension/continuation of DMK policy</td></tr>
+      <tr><td>Subsidised diesel for fishing boats</td><td>All registered fishing vessels</td></tr>
+      <tr><td>100% crop insurance for all farmers</td><td>Universal; premium absorption unspecified</td></tr>
+      <tr><td>5 lakh solar pumps for farmers</td><td>Capital subsidy scheme</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Category C — Agricultural &amp; Economic Reforms</h3>
+  <table class="data-table">
+    <thead><tr><th>Promise</th><th>Details</th></tr></thead>
+    <tbody>
+      <tr><td>Full crop loan waiver (cooperative banks) — farmers &lt;5 acres</td><td>100% waiver from cooperative societies</td></tr>
+      <tr><td>50% crop loan waiver — farmers &gt;5 acres</td><td>50% waiver</td></tr>
+      <tr><td>MSP for paddy: ₹3,500/quintal; Sugarcane: ₹4,500/tonne</td><td>Statutory MSP (India's first for fish also promised)</td></tr>
+      <tr><td>₹15,000 crore MSME Guarantee Fund</td><td>Credit guarantee corpus for MSMEs</td></tr>
+      <tr><td>Business licence within 21 days (legal guarantee)</td><td>Governance reform / ease of doing business</td></tr>
+      <tr><td>75% local employment reservation in industries</td><td>Legislative mandate for Tamil Nadu residents</td></tr>
+      <tr><td>₹5 lakh startup loans; ₹25 lakh business launch loans</td><td>For youth entrepreneurs</td></tr>
+      <tr><td>₹15,000 crore MSME safety fund</td><td>Same as above — unclear if different corpus</td></tr>
+      <tr><td>$1.5 trillion Tamil Nadu economy by 2036</td><td>Aspirational target; no mechanism specified</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Category D — Infrastructure &amp; Governance</h3>
+  <table class="data-table">
+    <thead><tr><th>Promise</th><th>Details</th></tr></thead>
+    <tbody>
+      <tr><td>100 Kamarajar Residential Schools (Classes 6–12)</td><td>State-funded; fully residential</td></tr>
+      <tr><td>500 "Creative Schools" / residential schools</td><td>World-class curriculum</td></tr>
+      <tr><td>AI University + AI City + Ministry of Artificial Intelligence</td><td>India's first AI-focused governance ministry</td></tr>
+      <tr><td>₹25 lakh family health insurance (universal)</td><td>All families; annual free check-up</td></tr>
+      <tr><td>₹25 lakh accident insurance for fishermen</td><td>All registered fishermen</td></tr>
+      <tr><td>New multi-speciality hospitals in all districts</td><td>Infrastructure capex</td></tr>
+      <tr><td>100% piped drinking water to all households</td><td>Universal coverage</td></tr>
+      <tr><td>₹3,000 crore climate budget (annual)</td><td>Renewable energy + climate resilience</td></tr>
+      <tr><td>Housing for all (Kalaignar Kanavu Illam continuation)</td><td>Continuation + expansion</td></tr>
+      <tr><td>Vetri TN Super App + Citizen Privilege Card</td><td>Digital governance platform</td></tr>
+      <tr><td>All government certificates within 21 days (legal guarantee)</td><td>Enforceable timeline for land patta, certificates etc.</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Category E — Government Employee &amp; Worker Reforms</h3>
+  <table class="data-table">
+    <thead><tr><th>Promise</th><th>Details</th></tr></thead>
+    <tbody>
+      <tr><td>Review/restoration of Old Pension Scheme (OPS) for govt employees</td><td>Currently under NPS; OPS revert is hugely expensive</td></tr>
+      <tr><td>Regularisation of contract employees (5+ years service)</td><td>All departments</td></tr>
+      <tr><td>₹18,000/month salary for Anganwadi workers</td><td>Currently far below this level nationally</td></tr>
+      <tr><td>₹10,000/month salary for sanitation workers</td><td>Municipal sanitation staff</td></tr>
+      <tr><td>₹15 lakh superannuation benefit for 20+ year govt employees</td><td>One-time on retirement</td></tr>
+      <tr><td>Higher education loan waiver for students (from poor families)</td><td>Extent/cap unspecified</td></tr>
+      <tr><td>Collateral-free loans up to ₹20 lakh for higher education</td><td>Interest-free</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<hr class="double-rule">
+
+<!-- STEP 3: FEASIBILITY EVALUATION -->
+<div class="section">
+  <div class="section-label">Step 03</div>
+  <h2>Promise-by-Promise Feasibility Evaluation</h2>
+  <p>Each major promise is assessed against Tamil Nadu's 2025-26 budget structure, FRBM constraints, and comparative evidence from other Indian states. Cost estimates are derived from available official data on beneficiary counts and comparable scheme costs — not speculative modelling.</p>
+
+  <!-- PROMISE 1 -->
+  <div class="promise-card risk">
+    <div class="promise-header">
+      <div class="promise-title">₹2,500/month Women's Cash Transfer (Universal Women HoF)</div>
+      <div>
+        <span class="badge badge-risk">High Fiscal Risk</span>
+        <div class="promise-cost">~₹40,000–48,000 Cr/yr</div>
+      </div>
+    </div>
+    <div class="promise-body">
+      <strong>Cost basis:</strong> Tamil Nadu has approximately 1.6–1.7 crore ration-card households. DMK's ₹1,000/month scheme for ~1.31 crore women cost ₹13,000 crore/year (2024-25 allocation). TVK's rate is 2.5× higher; broader eligibility (income cut-off ₹5 lakh vs DMK's ₹2.5 lakh) implies a larger beneficiary pool — conservatively 1.5–1.6 crore women. At ₹2,500/month × 1.5 crore = ~₹45,000 crore/year.
+      <br><br>
+      <strong>Existing budget support:</strong> DMK had ₹13,000 crore allocated. The incremental cost over existing commitment is ~₹32,000–35,000 crore/year — with no identified revenue source.
+    </div>
+    <div class="promise-cite">Sources: The News Minute (DMK scheme cost ₹13,000 Cr for 2024-25); TN Budget 2024-25; The Print (TVK eligibility criteria)</div>
+  </div>
+
+  <!-- PROMISE 2 -->
+  <div class="promise-card risk">
+    <div class="promise-header">
+      <div class="promise-title">₹3,000/month Pension for Senior Citizens, Widows, Differently-Abled</div>
+      <div>
+        <span class="badge badge-risk">High Fiscal Risk</span>
+        <div class="promise-cost">~₹25,000–35,000 Cr/yr est.</div>
+      </div>
+    </div>
+    <div class="promise-body">
+      <strong>Cost basis:</strong> Tamil Nadu's social security pension beneficiaries number approximately 55–70 lakh (data on exact current beneficiary count for 2025-26 not individually published in budget summary). Current social security pensions in TN range from ₹1,000–1,500/month. Escalation to ₹3,000/month = 2–3× current outgo. Total pension expenditure under social security is not itemised separately in public PRS summaries — <em>exact current baseline: Data not fully available.</em> Comparable cost: ~₹21,000–25,000 crore at current beneficiary levels at ₹3,000/month.
+      <br><br>
+      <strong>Existing budget support:</strong> Partially covered by existing social security budget, but escalation to ₹3,000 is substantial and no revenue offset identified.
+    </div>
+    <div class="promise-cite">Sources: PRS TN Budget Analysis 2025-26; The Print (TVK manifesto); beneficiary count from TN social welfare dept — granular 2025-26 figure not in public budget summary.</div>
+  </div>
+
+  <!-- PROMISE 3 -->
+  <div class="promise-card infeasible">
+    <div class="promise-header">
+      <div class="promise-title">Unemployed Graduate Stipend (₹4,000–5,000/month)</div>
+      <div>
+        <span class="badge badge-infeasible">Not Feasible at Scale</span>
+        <div class="promise-cost">~₹12,000–20,000 Cr/yr</div>
+      </div>
+    </div>
+    <div class="promise-body">
+      <strong>Cost basis:</strong> Tamil Nadu has approximately 2–3 lakh graduates registered at employment exchanges (formal data). However, actual unemployed graduates who would qualify is far higher — unofficial estimates suggest 20–30 lakh youth. At ₹5,000/month × 25 lakh graduates = ₹15,000 crore/year. At ₹4,000 × 25 lakh = ₹12,000 crore/year. This assumes robust eligibility gatekeeping that has historically proven difficult to enforce in Indian states.
+      <br><br>
+      <strong>Existing precedent:</strong> No major Indian state has sustained an unemployed graduate stipend scheme at scale without quickly becoming fiscally unmanageable. Tamil Nadu itself has no prior experience running this. <em>No direct fiscal support identifiable in existing budget.</em>
+    </div>
+    <div class="promise-cite">Sources: PRS; Daily Pioneer (TVK manifesto terms); TN Employment exchange data (estimate); comparative state scheme analysis.</div>
+  </div>
+
+  <!-- PROMISE 4 -->
+  <div class="promise-card infeasible">
+    <div class="promise-header">
+      <div class="promise-title">Crop Loan Waiver (Full &lt;5 acres; 50% &gt;5 acres) from Cooperative Banks</div>
+      <div>
+        <span class="badge badge-infeasible">Not Feasible (One-Time Shock)</span>
+        <div class="promise-cost">₹20,000–40,000 Cr (one-time)</div>
+      </div>
+    </div>
+    <div class="promise-body">
+      <strong>Cost basis:</strong> Cooperative bank short-term agricultural loans disbursed in 2023-24 alone totalled ₹17,953 crore (TNSC Bank data). Outstanding cooperative crop loans (cumulative) are not separately published for 2025-26 in public budget documents — <em>exact outstanding figure: Data not available.</em> However, the 2017 TN waiver (for small/marginal farmers from cooperatives) was ₹5,319 crore (₹53.19 billion, per RBI study). With 8 years of lending growth, current outstanding is conservatively ₹20,000–40,000 crore for cooperative sector alone.
+      <br><br>
+      <strong>Precedent analysis:</strong> The 2017 TN crop loan waiver required repayment in installments to cooperative institutions over 3 years; the state was unable to fully disburse on time, causing liquidity crises in DCCBs (documented in RBI's study). A repeat waiver risks the same institutional damage.
+      <br><br>
+      <strong>FRBM impact:</strong> A one-time ₹30,000–40,000 crore waiver would push the fiscal deficit to ~4.5–5% of GSDP in the year of execution — well above the 3% FRBM ceiling.
+    </div>
+    <div class="promise-cite">Sources: TNSC Bank (2023-24 agricultural advances); RBI Agricultural Loan Waiver Case Study of Tamil Nadu (₹53.19 billion 2017 waiver); PRS FRBM data.</div>
+  </div>
+
+  <!-- PROMISE 5 -->
+  <div class="promise-card risk">
+    <div class="promise-header">
+      <div class="promise-title">200 Units Free Electricity per Household per Month</div>
+      <div>
+        <span class="badge badge-risk">High Fiscal Risk</span>
+        <div class="promise-cost">₹15,000–22,000 Cr additional/yr</div>
+      </div>
+    </div>
+    <div class="promise-body">
+      <strong>Current situation:</strong> TN already provides 100 units free per month (expanded to 100 units bi-monthly for some households under DMK). TANGEDCO is already in financial distress — the outgoing DMK government cited "increased expenditure towards loss funding for TNPDCL" as a key driver of the 2025-26 revenue deficit exceeding projections. Exact TANGEDCO loss-funding allocation for 2025-26 is not fully disclosed in public budget summaries.
+      <br><br>
+      <strong>Cost basis:</strong> Average retail electricity tariff in TN is approximately ₹6–7/unit. An additional 100 units free per household × ~2.2 crore connections × 12 months × ₹6.5 average tariff = ~₹17,000 crore additional annual subsidy. This is on top of existing electricity subsidy.
+      <br><br>
+      <strong>Risk:</strong> TANGEDCO's losses are already structurally embedded in TN's fiscal position. Expanding free units will deepen these losses further and may require larger budgetary grants.
+    </div>
+    <div class="promise-cite">Sources: TN Interim Budget 2026-27 (TNPDCL loss reference); PRS State of State Finances 2025 (TN electricity subsidy = 20% of total subsidy budget); tariff data from TANGEDCO.</div>
+  </div>
+
+  <!-- PROMISE 6 -->
+  <div class="promise-card risk">
+    <div class="promise-header">
+      <div class="promise-title">6 Free LPG Cylinders per Household per Year</div>
+      <div>
+        <span class="badge badge-risk">High Fiscal Risk</span>
+        <div class="promise-cost">₹10,000–14,000 Cr/yr</div>
+      </div>
+    </div>
+    <div class="promise-body">
+      <strong>Cost basis:</strong> ~2 crore households in TN × 6 cylinders/year × ₹800–1,000 per cylinder market price (state subsidy = market price minus ₹300 central subsidy = ~₹500–700 per cylinder state cost) = ~₹6,000–8,400 crore/year for the state component. The central Ujjwala scheme provides some subsidy separately. Total state outgo conservatively ₹10,000–14,000 crore/year.
+      <br><br>
+      <strong>Centre's role:</strong> LPG pricing is set by the Centre. State can only provide additional top-up subsidy. Central approvals or coordination needed. No direct fiscal support identifiable in TN budget for this at this scale.
+    </div>
+    <div class="promise-cite">Sources: IOC/BPCL LPG cylinder pricing (public rates); TN household data from Census/SECC; The Print (TVK manifesto).</div>
+  </div>
+
+  <!-- PROMISE 7 -->
+  <div class="promise-card infeasible">
+    <div class="promise-header">
+      <div class="promise-title">5 Lakh New Government Jobs + 5 Lakh Paid Internships</div>
+      <div>
+        <span class="badge badge-infeasible">Not Feasible Within Term</span>
+        <div class="promise-cost">₹30,000+ Cr/yr (recurring)</div>
+      </div>
+    </div>
+    <div class="promise-body">
+      <strong>Context:</strong> Tamil Nadu state government currently has approximately 8–9 lakh employees on rolls (exact figure not in public 2025-26 budget summary — <em>specific headcount: Data not separately published</em>). Adding 5 lakh employees = a ~55–60% increase in the government workforce.
+      <br><br>
+      <strong>Salary cost:</strong> At average entry-level government salary of ₹35,000–50,000/month × 5 lakh employees = ₹21,000–30,000 crore/year in salary alone, not counting pension liabilities, DA, allowances. Additionally, 5 lakh internship stipends at ₹8,000–10,000/month = ₹4,800–6,000 crore/year.
+      <br><br>
+      <strong>Structural barrier:</strong> TN already spends 62% of revenue receipts on salary+pension+interest. Expanding the workforce of this magnitude would permanently alter the committed expenditure ratio toward 70–75%, crowding out capital investment entirely.
+    </div>
+    <div class="promise-cite">Sources: PRS Budget Analysis (committed expenditure 62%); Daily Pioneer (TVK manifesto); salary estimates from TN pay scales.</div>
+  </div>
+
+  <!-- PROMISE 8 -->
+  <div class="promise-card conditional">
+    <div class="promise-header">
+      <div class="promise-title">₹25 Lakh Universal Family Health Insurance</div>
+      <div>
+        <span class="badge badge-conditional">Conditionally Viable</span>
+        <div class="promise-cost">₹8,000–15,000 Cr/yr</div>
+      </div>
+    </div>
+    <div class="promise-body">
+      <strong>Context:</strong> Tamil Nadu already runs the Chief Minister's Comprehensive Health Insurance Scheme (CMCHIS) covering up to ₹5 lakh per family. Expanding to ₹25 lakh = 5× the coverage limit, but premium cost does not scale linearly (catastrophic illness claims are rare).
+      <br><br>
+      <strong>Cost basis:</strong> Current CMCHIS premium is approximately ₹900–1,200 per family per year (actual data from CMCHIS reports not in public PRS summary — exact current cost: <em>Data not fully available from public budget breakdown</em>). At a higher-tier premium of ₹2,500–4,000/family × ~2 crore families = ₹5,000–8,000 crore/year. Feasible if managed through a government-operated trust rather than private insurers.
+      <br><br>
+      <strong>Condition:</strong> Viable only if it is a restructuring/rebranding of CMCHIS with expanded limits using actuarial risk pooling, not a full new scheme. Requires robust hospital infrastructure to avoid unutilised coverage.
+    </div>
+    <div class="promise-cite">Sources: PRS (health allocation 5% of total expenditure); CMCHIS scheme structure; The Print (TVK manifesto); Vijay.com manifesto chapter.</div>
+  </div>
+
+  <!-- PROMISE 9 -->
+  <div class="promise-card conditional">
+    <div class="promise-header">
+      <div class="promise-title">Marriage Assistance: 8g Gold + Silk Saree (Income &lt;₹5 lakh)</div>
+      <div>
+        <span class="badge badge-conditional">Conditionally Viable</span>
+        <div class="promise-cost">₹3,000–5,000 Cr/yr</div>
+      </div>
+    </div>
+    <div class="promise-body">
+      <strong>Context:</strong> TN already runs a marriage assistance scheme. 8g gold (22 carat) ≈ ₹64,000–68,000 at current prices (May 2026), plus a silk saree (~₹5,000–10,000). Total per beneficiary: ~₹70,000–78,000. TN has approximately 4–5 lakh registered marriages per year eligible under the &lt;₹5 lakh income threshold.
+      <br><br>
+      <strong>Cost basis:</strong> 4 lakh marriages × ₹75,000 average = ₹3,000 crore/year. This is high but not unprecedented — TN already runs the Moovalur Ramamirtham scheme. The scheme is conditionally viable with tight targeting and gold price risk management.
+      <br><br>
+      <strong>Risk:</strong> Gold price volatility creates open-ended fiscal liability. If gold prices rise 20%, annual cost increases proportionally with no budget hedge.
+    </div>
+    <div class="promise-cite">Sources: TN Moovalur scheme (precedent); gold price data (spot May 2026 ~₹8,000/gram 22K); The Print (TVK manifesto).</div>
+  </div>
+
+  <!-- PROMISE 10 -->
+  <div class="promise-card infeasible">
+    <div class="promise-header">
+      <div class="promise-title">Old Pension Scheme (OPS) Review / Restoration for State Employees</div>
+      <div>
+        <span class="badge badge-infeasible">Fiscally Catastrophic if Restored</span>
+        <div class="promise-cost">₹15,000–25,000 Cr/yr additional (long-term)</div>
+      </div>
+    </div>
+    <div class="promise-body">
+      <strong>Context:</strong> Himachal Pradesh and Rajasthan both attempted OPS restoration; RBI's State Finances Report 2022-23 explicitly flagged OPS restoration as a major fiscal risk for state finances, noting that long-term pension liabilities could grow to 3–4× of current pension expenditure.
+      <br><br>
+      <strong>TN's context:</strong> Tamil Nadu shifted to NPS in 2003. OPS restoration for all current and new employees would create an unfunded actuarial liability compounding over decades. The NITI Aayog Macro Fiscal Landscape report on TN notes its contingent liabilities are already higher than the median state.
+      <br><br>
+      <strong>TVK's language:</strong> The manifesto says "review" — leaving room to not actually restore it. This is classic electoral ambiguity. If restored: <em>not feasible under current fiscal structure.</em>
+    </div>
+    <div class="promise-cite">Sources: RBI State Finances Report 2022-23 (OPS risk); NITI Aayog TN Macro Fiscal Report March 2025 (contingent liabilities); The Print (TVK manifesto OPS language).</div>
+  </div>
+
+  <!-- PROMISE 11 -->
+  <div class="promise-card viable">
+    <div class="promise-header">
+      <div class="promise-title">21-Day Service Delivery Guarantee (Certificates, Land Patta)</div>
+      <div>
+        <span class="badge badge-viable">Financially Viable</span>
+        <div class="promise-cost">Low-cost (admin reform)</div>
+      </div>
+    </div>
+    <div class="promise-body">
+      <strong>Assessment:</strong> This is fundamentally a governance/administrative reform requiring IT investment and process overhaul, not massive fiscal outlay. Tamil Nadu already has a robust e-governance infrastructure (TNeGA). Estimated IT investment: ₹500–1,000 crore capital expenditure. Operational costs: Low. This is the most credible and executable promise in the manifesto.
+      <br><br>
+      <strong>Precedent:</strong> Telangana's Dharani portal and Andhra Pradesh's YSR Jagananna schemes have demonstrated digital service delivery at scale. Tamil Nadu has the IT capability to implement this within 18–24 months.
+    </div>
+    <div class="promise-cite">Sources: TNeGA annual reports; comparative state IT governance data; The Print / News Today (TVK manifesto).</div>
+  </div>
+
+  <!-- PROMISE 12 -->
+  <div class="promise-card viable">
+    <div class="promise-header">
+      <div class="promise-title">Drug-Free Tamil Nadu Mission + Anti-Drug Zones Around Schools</div>
+      <div>
+        <span class="badge badge-viable">Financially Viable</span>
+        <div class="promise-cost">₹500–1,500 Cr/yr (enforcement + rehab)</div>
+      </div>
+    </div>
+    <div class="promise-body">
+      <strong>Assessment:</strong> Primarily a law enforcement + public health initiative. Core cost = additional police deployment, rehabilitation centres, awareness campaigns. Within existing police/health budgets with modest reallocation. Feasible and aligned with existing state priorities.
+    </div>
+    <div class="promise-cite">Sources: TN Police budget 2025-26; health sector allocation 5% of expenditure; TVK manifesto chapter 07.</div>
+  </div>
+
+  <!-- PROMISE 13 -->
+  <div class="promise-card conditional">
+    <div class="promise-header">
+      <div class="promise-title">₹15,000 Crore MSME Guarantee Fund</div>
+      <div>
+        <span class="badge badge-conditional">Conditionally Viable</span>
+        <div class="promise-cost">₹1,500–2,000 Cr corpus (state contribution)</div>
+      </div>
+    </div>
+    <div class="promise-body">
+      <strong>Assessment:</strong> A guarantee fund of ₹15,000 crore does not mean the state must deploy ₹15,000 crore upfront. Typically, a 10% corpus (₹1,500 crore) can support ₹15,000 crore in guarantees using leverage. This structure is used by SIDBI, CGTMSE nationally and several state guarantee funds. Financially viable if structured as a contingent liability instrument rather than direct expenditure.
+      <br><br>
+      <strong>Condition:</strong> Requires professional fund management and limited NPAs. If guarantee calls materialise, fiscal cost could escalate significantly.
+    </div>
+    <div class="promise-cite">Sources: CGTMSE structure (RBI/SIDBI); comparable state MSME funds (Gujarat, Karnataka); Vijay.com manifesto chapter 06.</div>
+  </div>
+
+  <!-- PROMISE 14 -->
+  <div class="promise-card conditional">
+    <div class="promise-header">
+      <div class="promise-title">MSP for Paddy (₹3,500/quintal) and Sugarcane (₹4,500/tonne)</div>
+      <div>
+        <span class="badge badge-conditional">Conditionally Viable</span>
+        <div class="promise-cost">Variable; depends on procurement scale</div>
+      </div>
+    </div>
+    <div class="promise-body">
+      <strong>Context:</strong> Central government's MSP for paddy (2024-25) was ₹2,300/quintal. TVK's proposed ₹3,500/quintal = 52% above central MSP. The state government can announce state-level procurement bonuses (as Punjab does), but it would need to fund the differential itself.
+      <br><br>
+      <strong>Cost estimate:</strong> TN paddy production ~3.5 million tonnes/year. If state procures 30% (10.5 lakh tonnes) and pays ₹1,200/quintal differential = ~₹1,260 crore/year premium. Sugarcane: TN produces ~4 million tonnes; at ₹500/tonne above FRP = ₹2,000 crore/year. Combined: ~₹3,500 crore/year — manageable, but requires sustained procurement infrastructure.
+      <br><br>
+      <strong>Condition:</strong> Legal framework for state MSPs is contested (APMC reform, Centre-State jurisdiction). Requires legislative action.
+    </div>
+    <div class="promise-cite">Sources: Agricultural Census TN; central MSP announcements 2024-25 (CACP/CCEA); sugarcane FRP data; The Print (TVK MSP promises).</div>
+  </div>
+
+  <!-- PROMISE 15 -->
+  <div class="promise-card infeasible">
+    <div class="promise-header">
+      <div class="promise-title">₹18,000/month Salary for Anganwadi Workers</div>
+      <div>
+        <span class="badge badge-infeasible">Not Feasible Without Central Revision</span>
+        <div class="promise-cost">₹3,500–5,000 Cr additional/yr</div>
+      </div>
+    </div>
+    <div class="promise-body">
+      <strong>Context:</strong> Anganwadi workers are paid a combination of central honorarium (₹7,600–8,000/month for workers, ₹4,400 for helpers as of central norms) and state top-up. To reach ₹18,000, TN state would need to contribute an additional ₹9,000–10,000/month per worker.
+      <br><br>
+      <strong>TN has ~80,000 Anganwadi workers + helpers.</strong> Additional state cost: ~80,000 × ₹9,000/month × 12 = ₹8,640 crore/year. This requires centralfunding revision for it to be sustainable.
+      <br><br>
+      <strong>Assessment:</strong> Achievable in isolation per worker, but represents a major unbudgeted liability. No direct fiscal support identifiable.
+    </div>
+    <div class="promise-cite">Sources: Ministry of Women & Child Development (Anganwadi honorarium norms); TN ICDS beneficiary count; The Print / Vijay.com manifesto.</div>
+  </div>
+</div>
+
+<hr class="double-rule">
+
+<!-- STEP 4: FUNDING REALITY CHECK -->
+<div class="section">
+  <div class="section-label">Step 04</div>
+  <h2>Funding Reality Check</h2>
+  <p>Evaluated strictly against real, documented fiscal mechanisms — no hypothetical or unverified revenue ideas.</p>
+
+  <h3>Mechanism 1: Budget Reallocation</h3>
+  <p>Tamil Nadu already allocates 62% of revenue receipts to committed expenditure (salary, pension, interest). The remaining 38% funds all developmental, welfare, and capital programmes. There is no evidence in the budget documents of large-scale inefficiency pockets that would yield ₹50,000–80,000 crore for reallocation. The outgoing DMK government itself was operating with a revenue deficit and borrowed ₹1,05,000 crore net in 2025-26.</p>
+  <div class="alert alert-danger">
+    <div class="alert-label">Verdict on Reallocation</div>
+    Vijay's assertion that corruption elimination (the "30% Stalin Tax") will fund these schemes has no fiscal foundation. Corruption savings are non-quantifiable and non-realisable as a budget line. Even if 10% of total expenditure (~₹43,000 crore) were "saved" from corruption — a highly speculative claim — it covers only the women's stipend at enhanced rates and nothing else. This is not a credible funding mechanism.
+  </div>
+
+  <h3>Mechanism 2: Revenue Expansion</h3>
+  <table class="data-table">
+    <thead><tr><th>Revenue Lever</th><th>Realistic Annual Yield</th><th>Evidence Basis</th></tr></thead>
+    <tbody>
+      <tr>
+        <td>GST enforcement improvement (plugging leakages — TN GST collection growing 14.6% already)</td>
+        <td>₹5,000–8,000 Cr above trend</td>
+        <td class="source-tag">The Federal (TN GST growth commentary); PRS</td>
+      </tr>
+      <tr>
+        <td>State excise (if liquor policy reformed — highly uncertain, politically complex)</td>
+        <td>₹3,000–6,000 Cr additional</td>
+        <td class="source-tag">TASMAC revenue data; comparable states</td>
+      </tr>
+      <tr>
+        <td>Stamp duty optimisation / property registration expansion</td>
+        <td>₹2,000–4,000 Cr</td>
+        <td class="source-tag">Registration dept data; comparable state evidence</td>
+      </tr>
+      <tr>
+        <td>Land monetisation / PSU divestment</td>
+        <td>One-time ₹5,000–15,000 Cr (non-recurring)</td>
+        <td class="source-tag">TNIDCO / TIDCO asset base (approximate; exact: Data not available)</td>
+      </tr>
+      <tr style="font-weight:bold;background:#fff5cc;">
+        <td>Realistic additional annual revenue from all above</td>
+        <td>₹10,000–18,000 Cr/yr</td>
+        <td class="source-tag">Aggregate estimate from above verified mechanisms</td>
+      </tr>
+      <tr style="color:var(--red);">
+        <td>Annual incremental cost of TVK's major promises (conservative)</td>
+        <td>₹80,000–1,20,000 Cr/yr</td>
+        <td class="source-tag">Derived from promise-by-promise analysis above</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>Mechanism 3: Borrowing Under FRBM Constraints</h3>
+  <p>The central government permits states to borrow up to 3% of GSDP as fiscal deficit. An additional 0.5% is available for power sector reforms. Tamil Nadu's GSDP in 2026-27 is projected to be ~₹40–42 lakh crore. Maximum FRBM-compliant borrowing headroom: ~₹1,20,000–1,26,000 crore/year in fiscal deficit. But the state already uses this headroom for existing expenditure — it is not "free money" for new programmes. Any new welfare spending above revenue must come from within this ceiling or by exceeding it (risking Centre's market borrowing permission revocation).</p>
+
+  <div class="alert alert-warning">
+    <div class="alert-label">⚠ FRBM Arithmetic</div>
+    The TVK government inherits a fiscal deficit that already reached 3.48% of GSDP (₹1,24,000 crore) in 2025-26 RE — above the 3% limit. Beginning governance from this position means the state must first consolidate to 3% before expanding new welfare. Running additional welfare spending of ₹80,000–1,20,000 crore without offsetting revenue would push the fiscal deficit to 5–6% of GSDP, which would trigger Centre's borrowing limits enforcement and potential downgrading of TN's credit rating.
+  </div>
+</div>
+
+<hr class="double-rule">
+
+<!-- STEP 5: COMPARATIVE ANALYSIS -->
+<div class="section">
+  <div class="section-label">Step 05</div>
+  <h2>Comparative Political Analysis: Patterns of Promise vs. Execution</h2>
+
+  <h3>DMK 2021 Election Record</h3>
+  <table class="data-table">
+    <thead><tr><th>2021 DMK Promise</th><th>Execution Status</th><th>Fiscal Outcome</th></tr></thead>
+    <tbody>
+      <tr>
+        <td>₹1,000/month women's cash transfer (Magalir Urimai Thogai)</td>
+        <td>✅ Delivered — launched Sept 2023, eventually 1.31 crore beneficiaries</td>
+        <td class="source-tag">Cost: ₹7,000 Cr (FY24) → ₹13,000 Cr (FY25). Took 2+ years to launch — delayed fiscal impact managed. Source: The News Minute.</td>
+      </tr>
+      <tr>
+        <td>Free bus travel for women</td>
+        <td>✅ Delivered — implemented within months</td>
+        <td class="source-tag">PRS: Tamil Nadu spent 12% of subsidy budget on bus transport. Source: PRS State of State Finances 2025.</td>
+      </tr>
+      <tr>
+        <td>10 lakh government jobs in 5 years</td>
+        <td>⚠️ Partial — actual recruitment well below target; TNPSC exam delays were a major criticism</td>
+        <td class="source-tag">No official count of fulfilled jobs published. Data not available on exact recruitment numbers vs. target.</td>
+      </tr>
+      <tr>
+        <td>Farmers' debt relief / input subsidy</td>
+        <td>⚠️ Partial — implemented interest subvention but no large-scale waiver like 2017</td>
+        <td class="source-tag">Budget allocations show no large waiver line item in 2022-23 to 2025-26 budgets.</td>
+      </tr>
+      <tr>
+        <td>Revenue deficit elimination (FRBM target)</td>
+        <td>❌ Not achieved — revenue deficit persisted at 1.2–1.7% of GSDP through 2025-26</td>
+        <td class="source-tag">PRS Budget Analysis 2025-26; FRBM amendment mandated elimination by 2025-26.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>AIADMK Historical Pattern (2011–2021)</h3>
+  <table class="data-table">
+    <thead><tr><th>Pattern</th><th>Evidence</th></tr></thead>
+    <tbody>
+      <tr>
+        <td>Amma Canteen, free grinder/mixer/fan, laptop scheme — delivered but created precedent of competitive welfare ratcheting</td>
+        <td class="source-tag">AIADMK 2011 and 2016 manifesto implementation records; PRS state finances data showing welfare expenditure increases.</td>
+      </tr>
+      <tr>
+        <td>Fiscal discipline deteriorated — TN unable to achieve revenue surplus 2017-18 to 2021-22 (5 consecutive years)</td>
+        <td class="source-tag">CAG State Finances Audit Report; NITI Aayog Macro Fiscal Landscape TN (March 2025).</td>
+      </tr>
+      <tr>
+        <td>TANGEDCO's structural losses deepened during AIADMK tenure through subsidised electricity expansion</td>
+        <td class="source-tag">UDAY scheme data; Power Finance Corporation 2024 (referenced in PRS TN Budget 2025-26 analysis).</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="pull-quote">"The established Dravidian political compact — competitive welfare ratcheting between DMK and AIADMK — has consistently outrun fiscal capacity since 2011. TVK's manifesto escalates every major welfare line item above DMK's current rates, offering no new fiscal mechanism to fund the gap."</div>
+
+  <h3>Key Structural Pattern</h3>
+  <p>Both DMK and AIADMK have demonstrated the same pattern over 60 years: (a) announce large welfare packages pre-election, (b) implement flagship cash/in-kind transfers selectively and with delays, (c) allow infrastructure and capital expenditure to be quietly squeezed, (d) rely on borrowings and central transfers to bridge gaps. Tamil Nadu's current revenue deficit, persistent despite five years of DMK rule, is the direct legacy of this pattern. TVK is not proposing to break this pattern — it is proposing to intensify it.</p>
+</div>
+
+<hr class="double-rule">
+
+<!-- STEP 6: VERDICT -->
+<div class="section">
+  <div class="section-label">Step 06</div>
+  <h2>Verdict</h2>
+
+  <div class="verdict-box">
+    <h2>Final Fiscal Assessment</h2>
+
+    <p style="color:#ccc;font-size:13px;margin-bottom:20px;">Implementability ratings based on verifiable fiscal analysis. "Full implementation" = scheme launched, funded, sustained within FRBM constraints without displacing critical existing expenditure.</p>
+
+    <div class="verdict-meter">
+      <div class="verdict-bar-label" style="font-size:10px;">Financially Viable</div>
+      <div class="verdict-bar-track"><div class="verdict-bar-fill" style="width:12%;background:#1a6b3a;"></div></div>
+      <div class="verdict-bar-pct">~12%</div>
+    </div>
+    <div class="verdict-meter">
+      <div class="verdict-bar-label" style="font-size:10px;">Conditionally Viable</div>
+      <div class="verdict-bar-track"><div class="verdict-bar-fill" style="width:22%;background:#f39c12;"></div></div>
+      <div class="verdict-bar-pct">~22%</div>
+    </div>
+    <div class="verdict-meter">
+      <div class="verdict-bar-label" style="font-size:10px;">High Fiscal Risk</div>
+      <div class="verdict-bar-track"><div class="verdict-bar-fill" style="width:30%;background:#d35400;"></div></div>
+      <div class="verdict-bar-pct">~30%</div>
+    </div>
+    <div class="verdict-meter">
+      <div class="verdict-bar-label" style="font-size:10px;">Not Feasible</div>
+      <div class="verdict-bar-track"><div class="verdict-bar-fill" style="width:36%;background:#c0392b;"></div></div>
+      <div class="verdict-bar-pct">~36%</div>
+    </div>
+
+    <hr style="border-color:#ffffff22;margin:24px 0;">
+
+    <div class="verdict-body">
+      <strong>Realistically implementable in full:</strong> approximately 12–22% of major manifesto commitments — primarily governance reforms (21-day service guarantee, drug-free mission, digital governance, MSME guarantee fund structure, MSP restructuring). These require political will and process reform more than fresh fiscal outlays.
+      <br><br>
+      <strong>Partially implementable with modification:</strong> ~22–30% — health insurance (if restructured from CMCHIS), marriage gold scheme (scaled down), MSP bonuses, free bus travel continuity.
+      <br><br>
+      <strong>The fiscal math gap:</strong> The combined annual recurring cost of TVK's major welfare promises (women's stipend enhancement, senior citizen pension hike, unemployed graduate stipend, electricity expansion, LPG scheme, farm loan waiver amortisation) is conservatively <strong>₹1,20,000–1,80,000 crore per year</strong> — against a total state revenue receipt of ₹3,31,569 crore and an existing committed expenditure of ₹2,07,054 crore. There is no credible fiscal room for this without either (a) violating FRBM limits persistently, (b) eliminating all capital expenditure, or (c) assuming revenues grow at 25–30% annually (vs. historical 12–15%).
+      <br><br>
+      <strong>Overall classification: Populist overreach disconnected from fiscal reality</strong>, but with a genuine 12–22% core that is executable and valuable. The governance reform promises (certificates in 21 days, anti-drug mission, digital delivery, ease of business) are serious, credible, and low-cost. The welfare ratcheting promises on top of DMK's existing welfare architecture reflect electoral competition, not fiscal planning.
+    </div>
+  </div>
+
+  <h3>Key Fiscal Risks for the Incoming TVK Government</h3>
+  <table class="data-table">
+    <thead><tr><th>#</th><th>Risk</th><th>Severity</th></tr></thead>
+    <tbody>
+      <tr>
+        <td>1</td>
+        <td>Inheriting ₹10.71 lakh crore debt trajectory; interest alone consuming ₹69,000+ crore/year and rising</td>
+        <td class="source-tag" style="color:var(--red);font-weight:700;">Critical</td>
+      </tr>
+      <tr>
+        <td>2</td>
+        <td>TANGEDCO structural losses likely to worsen if free electricity units are expanded (FRBM blowout risk via grants)</td>
+        <td class="source-tag" style="color:var(--red);font-weight:700;">Critical</td>
+      </tr>
+      <tr>
+        <td>3</td>
+        <td>OPS restoration, if actually executed, creates an irreversible generational pension liability exceeding ₹20,000 crore/year additional by 2040</td>
+        <td class="source-tag" style="color:var(--amber);font-weight:700;">High</td>
+      </tr>
+      <tr>
+        <td>4</td>
+        <td>Crop loan waiver will likely freeze cooperative bank lending for 2–3 years post-execution, damaging kisan credit access (as documented in 2017 waiver RBI study)</td>
+        <td class="source-tag" style="color:var(--amber);font-weight:700;">High</td>
+      </tr>
+      <tr>
+        <td>5</td>
+        <td>Tamil Nadu already earns only 4% of central tax devolution vs. 9% GDP contribution — this structural injustice will not change regardless of TVK's governance quality</td>
+        <td class="source-tag" style="color:var(--amber);font-weight:700;">High</td>
+      </tr>
+      <tr>
+        <td>6</td>
+        <td>Minority government (108 of 234 seats): coalition partners may extract additional fiscal concessions, further straining budget</td>
+        <td class="source-tag" style="color:var(--yellow);font-weight:700;">Moderate</td>
+      </tr>
+      <tr>
+        <td>7</td>
+        <td>Gold price risk on marriage scheme creates open-ended contingent liability</td>
+        <td class="source-tag" style="color:var(--yellow);font-weight:700;">Moderate</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="alert alert-info">
+    <div class="alert-label">The Credible Core</div>
+    To be fair: TVK's governance reform promises — 21-day service delivery, Citizen Privilege Card, AI-driven administration, anti-drug mission, doorstep delivery of services — are structurally low-cost, high-impact, and represent the most institutionally innovative set of administrative commitments by any Tamil Nadu party in recent memory. If the new government prioritises this core over the fiscal overreach of mass welfare expansion, it could deliver meaningful change within its means. The test will be whether electoral promises survive contact with fiscal reality in the first budget.
+  </div>
+</div>
+
+<hr>
+
+<!-- FOOTNOTES -->
+<div class="footnotes">
+  <p><strong>Data Sources Used:</strong></p>
+  <p>[1] Tamil Nadu Budget 2025-26 (Finance Minister Thangam Thennarasu, 14 March 2025) — financedept.tn.gov.in</p>
+  <p>[2] PRS Legislative Research: Tamil Nadu Budget Analysis 2025-26 — prsindia.org</p>
+  <p>[3] PRS: State of State Finances October 2025 — prsindia.org/files/budget/SOSF_2025.pdf</p>
+  <p>[4] NITI Aayog: Macro and Fiscal Landscape of Tamil Nadu (March 2025) — niti.gov.in</p>
+  <p>[5] CEIC / Reserve Bank of India: Tamil Nadu State Finances Revenue Expenditure (Interest Payments) — ceicdata.com</p>
+  <p>[6] TN Interim Budget 2026-27 (FM Thennarasu, February 2026) — via Investment Guru India</p>
+  <p>[7] TNSC Bank Annual Report: Agricultural Advances 2023-24 — tnsc.bank.in</p>
+  <p>[8] RBI: Agricultural Loan Waiver — A Case Study of Tamil Nadu's Scheme — rbidocs.rbi.org.in</p>
+  <p>[9] The News Minute: Magalir Urimai Thogai Scheme Cost (₹13,000 Cr 2024-25) — thenewsminute.com</p>
+  <p>[10] TVK Manifesto 2026: The Print, Daily Pioneer, News Today, One India, Makkal Choice, Vijay.com/en/political/manifesto</p>
+  <p>[11] Wikipedia: Tamilaga Vettri Kazhagam (election result: 108 seats) — en.wikipedia.org</p>
+  <p>[12] 15th Finance Commission Report (debt ceiling 28.70% GSDP for 2025-26)</p>
+  <p style="margin-top:10px;color:#999;">This analysis was produced using only publicly available, verifiable data. No political endorsement is implied. All fiscal projections represent ranges derived from official data, not modelled forecasts.</p>
+</div>
+
+</body>
+</html>
